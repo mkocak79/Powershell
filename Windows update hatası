@@ -1,0 +1,5 @@
+rmdir /s /q C:\Windows\SoftwareDistribution
+mkdir C:\Windows\SoftwareDistribution
+
+Restart
+ 
