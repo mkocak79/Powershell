@@ -1,0 +1,14 @@
+#Modül Yükleme
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
+Import-Module PSWindowsUpdate -ErrorAction Stop
+
+#Get
+Get-WindowsUpdate
+Get-WindowsUpdate -Category "Security Updates"
+Get-WindowsUpdate -IsInstalled
+
+#Hangi patch ler yüklü
+Get-WUHistory | Select-Object Date, Result, KB, Title
+
+#Reboot bekleme | Sonuç true ise reboot bekliyor demektir.
+Get-WURebootStatus
