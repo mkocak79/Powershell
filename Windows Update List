@@ -2,7 +2,7 @@
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
 Import-Module PSWindowsUpdate -ErrorAction Stop
 
-#Get
+#Listeleme
 Get-WindowsUpdate
 Get-WindowsUpdate -Category "Security Updates"
 Get-WindowsUpdate -IsInstalled
