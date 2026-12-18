@@ -12,3 +12,6 @@ Get-WUHistory | Select-Object Date, Result, KB, Title
 
 #Reboot bekleme | Sonuç true ise reboot bekliyor demektir.
 Get-WURebootStatus
+
+#Versiyon ve Build Number veriyor
+[PSCustomObject]@{ ProductName = $reg.ProductName; Version = $reg.DisplayVersion; FullBuild = "$($reg.CurrentBuild).$($reg.UBR)" }
