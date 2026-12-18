@@ -15,3 +15,9 @@ Get-WURebootStatus
 
 #Versiyon ve Build Number veriyor
 [PSCustomObject]@{ ProductName = $reg.ProductName; Version = $reg.DisplayVersion; FullBuild = "$($reg.CurrentBuild).$($reg.UBR)" }
+#Versiyon ve Build Number veriyor - V2
+$reg = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"; [PSCustomObject]@{ ComputerName = $env:COMPUTERNAME; ProductName = $reg.ProductName; Version = $reg.DisplayVersion; FullBuild = "$($reg.CurrentBuild).$($reg.UBR)" }
+
+#Bu sorgu ile KB yüklü olup olmadığını raporlar ve reboot bekleyip beklemediğinin kontrol yapıar. 
+Get-HotFix -Id "KB5143899"
+Test-Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending"
